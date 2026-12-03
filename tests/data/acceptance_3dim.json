@@ -1,0 +1,39 @@
+{
+ "A": [
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   -1
+  ]
+ ],
+ "C": [
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "L0": [
+  [
+   0,
+   0,
+   1
+  ]
+ ],
+ "model": "output-independent",
+ "expected_q_min": 2,
+ "expected_orders": [
+  2
+ ],
+ "source": "acceptance example"
+}

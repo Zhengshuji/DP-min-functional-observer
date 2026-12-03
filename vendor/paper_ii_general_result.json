@@ -1,0 +1,86 @@
+{
+  "mode": "paper-ii",
+  "feasible_orders": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "q_min": 4,
+  "requested_q": 4,
+  "dec": true,
+  "witness": [
+    [
+      "-2",
+      "-1",
+      "-2",
+      "-3",
+      "-1",
+      "3",
+      "2",
+      "0"
+    ],
+    [
+      "1",
+      "-1",
+      "-2",
+      "1",
+      "0",
+      "2",
+      "0",
+      "1"
+    ],
+    [
+      "-17657917/57556265",
+      "-14098736/748231445",
+      "168443524/748231445",
+      "-16566073/149646289",
+      "149275358/748231445",
+      "10757414/748231445",
+      "0",
+      "0"
+    ],
+    [
+      "6327/941",
+      "399378/12233",
+      "180708/12233",
+      "1039959/12233",
+      "814962/12233",
+      "964035/12233",
+      "0",
+      "0"
+    ]
+  ],
+  "reason": null,
+  "observability_rank": 8,
+  "observability_increments": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "right_minimal_indices": [
+    2,
+    2
+  ],
+  "verification": {
+    "rank_base": 7,
+    "rank_extended": 7,
+    "condition_5a": true,
+    "pencil_normal_rank": 7,
+    "condition_5b_all_finite_complex_lambda": true,
+    "smith_nonzero_invariant_factors": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "rank_L": 4,
+    "output_independent": true,
+    "requested_output_independence": false
+  }
+}
