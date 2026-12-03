@@ -37,3 +37,17 @@ def test_invalid_q_above_n():
 def test_decide_rejects_none():
     with pytest.raises(fo.InvalidInputError):
         fo.decide(A3, C3, L03, None)
+
+
+def test_dependent_fixed_rows_are_infeasible_in_full_rank_model():
+    # 行满秩模型下，相关的规定行不可能补成 q 行独立行：答案是 False，而不是输入错误。
+    A, C, L0 = [[0, 0], [0, 0]], [[1, 0]], [[0, 1], [0, 1]]
+    assert fo.optimize(A, C, L0, model="row-full-rank").q_min is None
+    assert not fo.decide(A, C, L0, 2, model="row-full-rank").feasible
+    assert fo.find(A, C, L0, model="row-full-rank").L is None
+
+
+def test_output_dependent_fixed_rows_are_infeasible():
+    # rank[C;L0] < p + r0 时，输出独立模型不可能成立。
+    A, C, L0 = [[0, 0], [1, 0]], [[1, 0]], [[1, 0], [0, 0]]
+    assert fo.optimize(A, C, L0, model="output-independent").q_min is None

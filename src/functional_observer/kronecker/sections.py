@@ -13,6 +13,7 @@ t = sp.symbols("t")
 
 class Sections:
     def __init__(self, lengths, pinned_coordinates: Matrix):
+        """由右块长度与规定行坐标构造允许截面空间。"""
         self.lengths = tuple(lengths)
         self.size = len(lengths)
         self.source_dim = sum(lengths) + self.size
@@ -41,6 +42,7 @@ class Sections:
             self.spaces[e] = (terms, equations.nullspace())
 
     def evaluate(self, e, vectors, reversed_chart=False):
+        """把截面参数在次数 e 处取值；reversed_chart 使用 ∞ 处的反向坐标。"""
         terms = self.spaces[e][0]
         result = zeros(self.size, len(vectors))
         for j, vector in enumerate(vectors):
@@ -50,6 +52,7 @@ class Sections:
         return result
 
     def profile(self, e):
+        """返回 (g, c, D)：截面秩、有限/∞ 联合秩、行列式次数（03.02.03）。"""
         vectors = self.spaces[e][1]
         finite = self.evaluate(e, vectors)
         reverse = self.evaluate(e, vectors, reversed_chart=True)
@@ -75,6 +78,7 @@ class Sections:
         return g, c, determinant_degree
 
     def splitting_layers(self):
+        """按分裂度做动态规划分层，返回 layers 与各次数的 profile。"""
         profiles = {e: self.profile(e) for e in self.spaces}
         layers = [[max(self.spaces, default=0)] + [-1] * self.degree_sum]
         for j in range(1, self.size + 1):
@@ -94,6 +98,7 @@ class Sections:
         return layers, profiles
 
     def dimensions(self):
+        """把 DP 终端回溯为“源维数 → 分裂型”的字典（03.02.03）。"""
         layers, _ = self.splitting_layers()
         terminals = {self.source_dim: (0, 0)}
         for j, layer in enumerate(layers[1:], start=1):
@@ -113,6 +118,7 @@ class Sections:
         return dict(sorted(dimensions.items()))
 
     def fixed_type_tight_columns(self, degrees, spaces):
+        """固定分裂型的紧列选择；对应 03.02.01 的充要判据。"""
         count = len(degrees)
         if count == 0:
             return []
@@ -167,9 +173,11 @@ class Sections:
         return [tags[i] for i in tight]
 
     def fixed_type_feasible(self, degrees, spaces):
+        """判断给定分裂型是否存在处处独立的列。"""
         return self.fixed_type_tight_columns(degrees, spaces) is not None
 
     def choose_columns(self, degrees):
+        """在可行分裂型上选列，并做有界超平面限缩。"""
         spaces = [list(self.spaces[e][1]) for e in degrees]
         tight = self.fixed_type_tight_columns(degrees, spaces)
         if tight is None:
@@ -206,6 +214,7 @@ class Sections:
         return chosen
 
     def source_annihilator(self, degrees, chosen):
+        """由选中列恢复压缩行空间的湮灭子。"""
         sections = []
         for e, vector in zip(degrees, chosen):
             for shift in range(e + 1):
@@ -217,6 +226,7 @@ class Sections:
         return columns(self.source_dim, equations.nullspace()).T
 
     def witness(self, degrees):
+        """FIND 的压缩见证：选列 + 湮灭子（不提升回原始行）。"""
         return self.source_annihilator(degrees, self.choose_columns(degrees))
 
 

@@ -12,6 +12,7 @@ t = sp.symbols("t")
 
 
 def generic_specialization(M: Matrix) -> Matrix:
+    """整数特化，保持所有子式的零/非零状态（避免符号消元）。"""
     """整点特化：保持每个子式的零/非零状态不变。"""
     if M.rows == 0 or M.cols == 0:
         return M
@@ -27,10 +28,12 @@ def generic_specialization(M: Matrix) -> Matrix:
 
 
 def polynomial_pivots(M: Matrix):
+    """多项式矩阵的通用主元列（在特化点取 rref）。"""
     return generic_specialization(M).rref()[1]
 
 
 def rank_strata(M: Matrix, squarefree: Poly):
+    """按无平方多项式的根做精确秩分层（gcd 分裂）。"""
     """用精确矩阵秩划分无平方多项式的根（gcd 分裂）。"""
     squarefree = squarefree.monic()
     if squarefree.degree() <= 0:
@@ -78,6 +81,7 @@ def rank_strata(M: Matrix, squarefree: Poly):
 
 
 def rank_at_roots(M: Matrix, squarefree: Poly) -> int:
+    """在 squarefree 的每个根处取最小秩；无分层时返回一般秩。"""
     strata = rank_strata(M, squarefree)
     if strata:
         return min(r for _, r in strata)
@@ -85,6 +89,7 @@ def rank_at_roots(M: Matrix, squarefree: Poly) -> int:
 
 
 def independent_representatives(labels, independent):
+    """划分拟阵的独立代表（最短增广路）；返回下标元组或 None。"""
     """用最短增广路做拟阵交（线性/划分型）。"""
     selected = set()
     ground = range(len(labels))
@@ -123,6 +128,7 @@ def independent_representatives(labels, independent):
 
 
 def interpolate_integer_nodes(values):
+    """整数点插值成有理多项式（Newton 形式）。"""
     """Newton interpolation at 0,...,D over Q."""
     result = Poly(0, t, domain=QQ)
     basis = Poly(1, t, domain=QQ)
@@ -135,6 +141,7 @@ def interpolate_integer_nodes(values):
 
 
 def minor_degree_bound(M: Matrix) -> int:
+    """子式次数的保守上界（用于 ∞ 处截断）。"""
     row_degrees = [
         max([qpoly(entry).degree() for entry in row if entry != 0] or [0])
         for row in M.tolist()
@@ -143,11 +150,13 @@ def minor_degree_bound(M: Matrix) -> int:
 
 
 def interpolated_determinant(M: Matrix) -> Poly:
+    """对多项式矩阵的行列式做精确插值。"""
     bound = minor_degree_bound(M)
     return interpolate_integer_nodes([M.subs(t, j).det() for j in range(bound + 1)])
 
 
 def reference_minor(frame: Matrix) -> Poly:
+    """取参考子式并首一化。"""
     row_indices = list(polynomial_pivots(frame.T))
     if len(row_indices) != frame.cols:
         raise ArithmeticError("找不到非零的满列子式")
@@ -155,6 +164,7 @@ def reference_minor(frame: Matrix) -> Poly:
 
 
 def quotient_rank(M: Matrix, modulus: Poly) -> int:
+    """商环 Q[t]/(modulus) 上的秩（Schur 消元）。"""
     """Q-rank of M acting from Q[t]/(modulus)^cols to ^rows."""
     modulus = modulus.monic()
     degree = modulus.degree()
@@ -176,6 +186,7 @@ def quotient_rank(M: Matrix, modulus: Poly) -> int:
 
 
 def representatives_at_roots(M: Matrix, labels, count: int, squarefree: Poly) -> bool:
+    """在每个根处检查独立代表；失败时抛 SplitRoots。"""
     """在每个根处用 gcd 分裂检查划分拟阵的独立代表。"""
     pending = [squarefree.monic()] if squarefree.degree() > 0 else []
     while pending:
@@ -211,6 +222,7 @@ class SplitRoots(Exception):
 
 
 def full_column_rank_everywhere(finite: Matrix, infinity: Matrix) -> bool:
+    """在 P^1 上（有限图卡 + ∞）逐点检查满列秩。"""
     if finite.cols == 0:
         return True
     if infinity.rank() != finite.cols:

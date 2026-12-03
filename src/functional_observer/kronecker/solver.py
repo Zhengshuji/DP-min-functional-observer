@@ -43,6 +43,7 @@ class Analysis:
 
 
 def lift(realization: Matrix, pinned: Matrix, row_pairs: Matrix, q: int) -> Matrix:
+    """把压缩行对提升为原始行，保持规定行并补足到 q 行。"""
     current = pinned
     images = current * realization
 
@@ -138,6 +139,7 @@ def analyze_slots(A: Matrix, C: Matrix, L0: Matrix) -> Analysis:
 
 
 def analyze(A: Matrix, C: Matrix, L0: Matrix, model: str) -> Analysis:
+    """DEC/OPT 的入口：约化 + 截面 + DP，返回可行阶谱。"""
     if model == "row-slots":
         return analyze_slots(A, C, L0)
     analysis = analyze_full_rank(A, C, L0,
@@ -147,6 +149,7 @@ def analyze(A: Matrix, C: Matrix, L0: Matrix, model: str) -> Analysis:
 
 
 def recover_witness(analysis: Analysis, order: int) -> Optional[Matrix]:
+    """仅 FIND：按阶恢复精确有理见证。"""
     """仅 FIND：构造指定阶的精确有理见证。"""
     if order not in analysis.orders:
         return None

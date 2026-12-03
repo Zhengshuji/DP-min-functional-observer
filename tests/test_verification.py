@@ -58,3 +58,10 @@ def test_verify_rejects_non_square_A():
 def test_verify_q_bool_rejected():
     with pytest.raises(fo.InvalidInputError):
         fo.verify(A3, C3, [[0, 0, 1]], q=True)
+
+
+def test_verify_enforces_bound_without_explicit_q():
+    # 未传 q 时也必须用 L 的实际行数检查 q <= n。
+    L = Matrix([[1], [0]])
+    with pytest.raises(fo.InvalidInputError):
+        fo.verify([[0]], [[1]], L, L0=[[1]])

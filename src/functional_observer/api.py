@@ -44,11 +44,13 @@ def _check_q(q, r0, n, p, model, allow_none: bool = False):
 
 
 def _check_model_input(model, C, L0):
+    """只校验模型名。
+
+    规定行违反所选模型的独立性要求时，实例仍然是良定义的，答案必为不可行
+    （行满秩/输出独立要求 rank 达到行数，而相关行无法补成独立行）。
+    因此这类情况不抛异常，交由 analyze() 返回空阶谱。
+    """
     validate_model(model)
-    if model == "row-full-rank" and rank(L0) != L0.rows:
-        raise InvalidInputError("row-full-rank 要求规定行 L0 线性无关")
-    if model == "output-independent" and rank(C.col_join(L0)) != rank(C) + L0.rows:
-        raise InvalidInputError("output-independent 要求 rank([C;L0]) = rank(C) + r0")
 
 
 def decide(A, C, L0, q: int, model: str = "row-slots") -> DecisionResult:

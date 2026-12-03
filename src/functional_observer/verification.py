@@ -47,17 +47,22 @@ def verify(
     L0m = None if L0 is None else as_matrix(L0, "L0", n)
     r0 = 0 if L0m is None else L0m.rows
 
+    upper = n - rank(C) if model == "output-independent" else n
     if q is not None:
         if isinstance(q, bool) or not isinstance(q, int):
             raise InvalidInputError(f"q 必须是整数，实际为 {q!r}")
         if q < r0:
             raise InvalidInputError(f"q={q} 小于 r0={r0}")
-        upper = n - rank(C) if model == "output-independent" else n
         if q > upper:
             raise InvalidInputError(f"q={q} 超过模型 {model} 的允许上界 {upper}")
         if L.rows != q:
             return VerificationResult(False, False, False,
                                       {"error": f"L 有 {L.rows} 行，期望 q={q}"})
+    elif L.rows > upper:
+        # 未显式给 q 时，也必须用 L 的实际行数检查阶数范围。
+        raise InvalidInputError(
+            f"L 有 {L.rows} 行，超过模型 {model} 的允许上界 {upper}"
+        )
 
     details: Dict[str, Any] = {"n": n, "q": L.rows, "model": model}
     CA, LA = C * A, L * A

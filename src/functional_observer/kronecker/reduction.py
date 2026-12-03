@@ -38,6 +38,7 @@ def right_block_lengths(increments):
 
 
 def coefficient_system(H: Matrix, G: Matrix, degree: int) -> Matrix:
+    """由 H、G 与次数 d 构造系数方程组（核链提取用）。"""
     rows, cols = H.shape
     equations = zeros(rows * (degree + 2), cols * (degree + 1))
     for j in range(degree + 1):
