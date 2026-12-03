@@ -29,9 +29,11 @@ def _matrices(A, C, L0):
     return A, C, L0
 
 
-def _check_q(q, r0, n, p, model):
+def _check_q(q, r0, n, p, model, allow_none: bool = False):
     if q is None:
-        return
+        if allow_none:
+            return
+        raise InvalidInputError("q must be an integer (None is only allowed for find)")
     if isinstance(q, bool) or not isinstance(q, int):
         raise InvalidInputError(f"q must be an integer, got {q!r}")
     if q < r0:
@@ -53,7 +55,7 @@ def decide(A, C, L0, q: int, model: str = "row-slots") -> DecisionResult:
     """DEC: is there an observer of order exactly q?  No witness is constructed."""
     A, C, L0 = _matrices(A, C, L0)
     _check_model_input(model, C, L0)
-    _check_q(q, L0.rows, A.rows, rank(C), model)
+    _check_q(q, L0.rows, A.rows, rank(C), model, allow_none=False)
     analysis = solver.analyze(A, C, L0, model)
     return DecisionResult(feasible=q in analysis.orders, q=q, model=model)
 
@@ -74,7 +76,7 @@ def find(A, C, L0, q: Optional[int] = None, model: str = "row-slots") -> Witness
     """FIND: construct an exact rational witness (only this function recovers one)."""
     A, C, L0 = _matrices(A, C, L0)
     _check_model_input(model, C, L0)
-    _check_q(q, L0.rows, A.rows, rank(C), model)
+    _check_q(q, L0.rows, A.rows, rank(C), model, allow_none=True)
     analysis = solver.analyze(A, C, L0, model)
     q_min = min(analysis.orders) if analysis.orders else None
     if not analysis.orders:

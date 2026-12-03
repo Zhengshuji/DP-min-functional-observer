@@ -14,6 +14,7 @@ import sympy as sp
 from sympy import Matrix, Poly, QQ
 
 from .core import as_matrix, rank, validate_model
+from .errors import InvalidInputError
 from .results import VerificationResult
 
 lam = sp.symbols("lam")
@@ -39,12 +40,25 @@ def verify(
     """Check (5a), (5b) for every finite complex lambda, and model rank constraints."""
     validate_model(model)
     A = as_matrix(A, "A")
+    if A.rows != A.cols:
+        raise InvalidInputError(f"A must be square, got {A.rows}x{A.cols}")
     n = A.rows
     C = as_matrix(C, "C", n)
     L = as_matrix(L, "L", n)
-    if q is not None and L.rows != q:
-        return VerificationResult(False, False, False,
-                                  {"error": f"L has {L.rows} rows, expected q={q}"})
+    L0m = None if L0 is None else as_matrix(L0, "L0", n)
+    r0 = 0 if L0m is None else L0m.rows
+
+    if q is not None:
+        if isinstance(q, bool) or not isinstance(q, int):
+            raise InvalidInputError(f"q must be an integer, got {q!r}")
+        if q < r0:
+            raise InvalidInputError(f"q={q} is smaller than r0={r0}")
+        upper = n - rank(C) if model == "output-independent" else n
+        if q > upper:
+            raise InvalidInputError(f"q={q} exceeds the allowed upper bound {upper} for model {model}")
+        if L.rows != q:
+            return VerificationResult(False, False, False,
+                                      {"error": f"L has {L.rows} rows, expected q={q}"})
 
     details: Dict[str, Any] = {"n": n, "q": L.rows, "model": model}
     CA, LA = C * A, L * A
@@ -60,8 +74,7 @@ def verify(
     details.update(pencil_normal_rank=normal_rank, smith_degrees=degrees, smith_factors=factors)
 
     prescribed = True
-    if L0 is not None:
-        L0m = as_matrix(L0, "L0", n)
+    if L0m is not None:
         prescribed = L.rows >= L0m.rows and L[: L0m.rows, :] == L0m
     details["prescribed_rows_preserved"] = bool(prescribed)
 

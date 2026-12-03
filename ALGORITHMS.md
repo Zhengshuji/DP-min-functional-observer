@@ -45,7 +45,7 @@ assumption:
 
 Let \(\mathcal U=\ker\mathcal O_C\), which is \(A\)-invariant.  From (5a) write
 \(LA=FL+GCA+JC\); on \(\mathcal U\) this gives \(LAu=FLu\), so \(L(\mathcal U)\) is
-\(F\)-invariant.  If \(L(\mathcal U)\neq0\), take an eigenvector \(w\) of \(F|_{\mathcal U}\)
+\(F\)-invariant.  If \(L(\mathcal U)\neq0\), take an eigenvector \(w\) of \(F|_{L(\mathcal U)}\)
 with eigenvalue \(\lambda_0\) and \(u\in\mathcal U_{\mathbb C}\) with \(Lu=w\).  Then
 \((\lambda_0L-LA)u=0\), \(Cu=CAu=0\), but \(Lu\neq0\), so the pencil kernel is strictly
 larger than \(\ker[L;CA;C]\) — contradicting (5b).  Hence \(L(\mathcal U)=0\), i.e.

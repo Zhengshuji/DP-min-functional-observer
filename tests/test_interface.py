@@ -32,3 +32,8 @@ def test_unobservable_fixed_rows_are_infeasible():
 def test_invalid_q_above_n():
     with pytest.raises(fo.InvalidInputError):
         fo.decide(A3, C3, L03, 4)
+
+
+def test_decide_rejects_none():
+    with pytest.raises(fo.InvalidInputError):
+        fo.decide(A3, C3, L03, None)

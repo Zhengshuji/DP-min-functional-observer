@@ -81,8 +81,8 @@ Models:
   for **every finite complex** `λ` via the Smith form of the pencil. Feasibility of a witness is
   not a proof of minimality; minimality relies on the DP theorem (see ALGORITHMS.md).
 - Inputs whose prescribed rows are not contained in the observable space are reported as
-  `UnsupportedInputError`, **not** as infeasible: the reduction's precondition is not proven
-  equivalent to infeasibility.
+  **infeasible** (`DEC=False`, `OPT`/`FIND` return `None`): `row(L) ⊆ O_C` is a necessary
+  condition of (5a)+(5b) (proof in `ALGORITHMS.md`).
 - The end-to-end bit-complexity of the row-slot model is a *candidate* result in the theory
   repository; this library does not claim a polynomial-time guarantee for it.
 

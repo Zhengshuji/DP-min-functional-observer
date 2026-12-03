@@ -41,3 +41,20 @@ def test_verify_is_independent_of_solver():
     L = Matrix([[0, 0, 1], [0, 1, 0]])
     report = fo.verify(A3, C3, L, L0=L03)
     assert report.algebraic and report.spectral and report.valid
+
+
+def test_verify_enforces_q_at_most_n():
+    # n = 1, q = 2 is outside the original row-slot range.
+    L = Matrix([[1], [0]])
+    with pytest.raises(fo.InvalidInputError):
+        fo.verify([[0]], [[1]], L, L0=[[1]], q=2)
+
+
+def test_verify_rejects_non_square_A():
+    with pytest.raises(fo.InvalidInputError):
+        fo.verify([[1, 2]], [[1]], [[1]])
+
+
+def test_verify_q_bool_rejected():
+    with pytest.raises(fo.InvalidInputError):
+        fo.verify(A3, C3, [[0, 0, 1]], q=True)
