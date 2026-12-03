@@ -13,7 +13,7 @@ from typing import Any, Dict, Optional
 import sympy as sp
 from sympy import Matrix, Poly, QQ
 
-from .core import as_rational, matrix_from_data, rank
+from .core import as_matrix, rank, validate_model
 from .results import VerificationResult
 
 lam = sp.symbols("lam")
@@ -34,14 +34,17 @@ def verify(
     L,
     model: str = "row-slots",
     L0=None,
+    q: Optional[int] = None,
 ) -> VerificationResult:
     """Check (5a), (5b) for every finite complex lambda, and model rank constraints."""
-    n = A.rows if isinstance(A, Matrix) else len(A)
-    A = A if isinstance(A, Matrix) else matrix_from_data(A, "A")
-    C = C if isinstance(C, Matrix) else matrix_from_data(C, "C", n)
-    L = L if isinstance(L, Matrix) else matrix_from_data(L, "L", n)
-    if A.rows != A.cols or C.cols != n or L.cols != n:
-        raise ValueError("A, C, L must share the state dimension")
+    validate_model(model)
+    A = as_matrix(A, "A")
+    n = A.rows
+    C = as_matrix(C, "C", n)
+    L = as_matrix(L, "L", n)
+    if q is not None and L.rows != q:
+        return VerificationResult(False, False, False,
+                                  {"error": f"L has {L.rows} rows, expected q={q}"})
 
     details: Dict[str, Any] = {"n": n, "q": L.rows, "model": model}
     CA, LA = C * A, L * A
@@ -58,16 +61,17 @@ def verify(
 
     prescribed = True
     if L0 is not None:
-        L0 = L0 if isinstance(L0, Matrix) else matrix_from_data(L0, "L0", n)
-        prescribed = L.rows >= L0.rows and L[: L0.rows, :] == L0
+        L0m = as_matrix(L0, "L0", n)
+        prescribed = L.rows >= L0m.rows and L[: L0m.rows, :] == L0m
     details["prescribed_rows_preserved"] = bool(prescribed)
 
     rank_L = rank(L)
-    model_ok = True
     if model == "row-full-rank":
         model_ok = rank_L == L.rows
     elif model == "output-independent":
         model_ok = rank(C.col_join(L)) == rank(C) + L.rows
+    else:
+        model_ok = True
     details.update(rank_L=rank_L, model_constraint=model_ok)
 
     valid = bool(algebraic and spectral and prescribed and model_ok)

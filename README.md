@@ -4,6 +4,27 @@ Exact minimum-order **functional observer** solver: given a linear system and pr
 functional rows, compute the minimum number of observer rows and an exact rational witness,
 using the Kronecker/row-space reduction and rational arithmetic (SymPy).
 
+## Problem solved
+
+Given `A`, `C` and prescribed rows `L0`, find a matrix `L = [L0; R]` with `q` rows such that
+
+$$
+\operatorname{rank}\begin{bmatrix}LA\\L\\CA\\C\end{bmatrix}
+=\operatorname{rank}\begin{bmatrix}L\\CA\\C\end{bmatrix},
+\qquad
+\operatorname{rank}\begin{bmatrix}\lambda L-LA\\CA\\C\end{bmatrix}
+=\operatorname{rank}\begin{bmatrix}L\\CA\\C\end{bmatrix}
+\ \text{ for every }\lambda\in\mathbb C .
+$$
+
+The package computes the minimum `q`, the feasible order spectrum, and (for `find`) an exact
+rational witness `L`.  It returns the **augmented functional matrix**, not an observer matrix:
+`q` is a row-slot count and may exceed the number of independent dynamic states of the
+observer; Sylvester equations and pole placement are not implemented yet.
+
+Verification of a witness proves feasibility, not minimality.  Minimality relies on the DP
+theorem in the theory repository (03.02.03/03.03.01).
+
 This is a **software** repository. The mathematical results, proofs and Lean development live
 in [`Minimal-Order-Functional-Observers`](https://github.com/Zhengshuji/Minimal-Order-Functional-Observers);
 see [ALGORITHMS.md](ALGORITHMS.md) for the module-to-result map.
@@ -67,7 +88,7 @@ Models:
 
 ## Status
 
-v0.1.0: DEC / OPT / FIND / BOUND / VERIFY for the three row models. Actual observer matrices,
+Unreleased 0.1.0: DEC / OPT / FIND / BOUND / VERIFY for the three row models. Actual observer matrices,
 pole placement and Sylvester equations are planned for v0.2.0.
 
 ## Tests

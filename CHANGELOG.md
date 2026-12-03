@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0
+## Unreleased (0.1.0)
 
 - Initial software release of the exact minimum-order functional-observer solver.
 - Migrated the exact Kronecker prototype from `q1-test-temp@a2b058f3` unchanged into

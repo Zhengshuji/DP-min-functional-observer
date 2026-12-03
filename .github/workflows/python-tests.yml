@@ -23,3 +23,5 @@ jobs:
           python -m pip install -e ".[test]"
       - name: Test
         run: python -m pytest -m "not slow" -q
+      - name: Build wheel
+        run: python -m pip wheel . --no-deps --no-build-isolation -w dist

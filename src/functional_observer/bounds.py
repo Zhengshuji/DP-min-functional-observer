@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from sympy import Matrix, zeros
+from sympy import Matrix
 
-from .core import matrix_from_data, rank, row_basis
+from .core import as_matrix, compress, rank
 from .results import BoundResult
 
 
@@ -15,18 +15,16 @@ def spectral_lower_bound(A, C, L0) -> BoundResult:
     s0 = rank([L0 N | L0 A N])
     with N a basis of ker[C; C A].
     """
-    A = A if isinstance(A, Matrix) else matrix_from_data(A, "A")
+    A = as_matrix(A, "A")
     n = A.rows
-    C = C if isinstance(C, Matrix) else matrix_from_data(C, "C", n)
-    L0 = L0 if isinstance(L0, Matrix) else matrix_from_data(L0, "L0", n)
+    C = as_matrix(C, "C", n)
+    L0 = as_matrix(L0, "L0", n)
     r0 = L0.rows
 
-    constraints = C.col_join(C * A)
-    N = Matrix.hstack(*constraints.nullspace()) if constraints.nullspace() else zeros(n, 0)
-    H0 = L0 * N
-    G0 = L0 * A * N
-    a = rank(H0.col_join(G0))
-    s0 = rank(H0.row_join(G0)) if H0.cols or G0.cols else 0
+    data = compress(A, C, L0)
+    H, HA = data["H"], data["HA"]
+    a = rank(H.col_join(HA))
+    s0 = rank(H.row_join(HA))
 
     if s0 == 0:
         lower = r0
@@ -35,4 +33,5 @@ def spectral_lower_bound(A, C, L0) -> BoundResult:
         lower = r0 + max(0, a - s0 + 1)
         note = "spectral bound"
     return BoundResult(lower_bound=int(lower),
-                       details={"r0": r0, "a": int(a), "s0": int(s0), "k": N.cols, "note": note})
+                       details={"r0": r0, "a": int(a), "s0": int(s0),
+                                "k": data["N"].cols, "note": note})

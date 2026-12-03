@@ -10,9 +10,8 @@ Public API::
     fo.verify(A, C, L)
 """
 
+from .errors import InvalidInputError, UnsupportedInputError
 from .api import (
-    InvalidInputError,
-    UnsupportedInputError,
     decide,
     find,
     lower_bound,

@@ -79,7 +79,9 @@ def rank_strata(M: Matrix, squarefree: Poly):
 
 def rank_at_roots(M: Matrix, squarefree: Poly) -> int:
     strata = rank_strata(M, squarefree)
-    return min((r for _, r in strata), default=rank(M))
+    if strata:
+        return min(r for _, r in strata)
+    return rank(M)
 
 
 def independent_representatives(labels, independent):

@@ -1,0 +1,58 @@
+{
+ "A": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0
+  ]
+ ],
+ "C": [
+  [
+   0,
+   0,
+   0,
+   1
+  ]
+ ],
+ "L0": [
+  [
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ]
+ ],
+ "model": "row-slots",
+ "expected_q_min": 2,
+ "expected_orders": [
+  2,
+  3,
+  4
+ ],
+ "source": "legacy self-test: repeated fixed row in row-slot convention"
+}

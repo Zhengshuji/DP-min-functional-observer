@@ -5,7 +5,7 @@
 - Original path: `workspace/kronecker/verification/general_solver/q1_paper2_general.py`
 - Original size: 41,591 bytes / 879 lines
 - Vendored copy: `vendor/q1_paper2_general.py` (byte-identical)
-- Local source checkout used: the user's `？？？` working tree at the same commit.
+- Local source checkout used: the `q1-test-temp` working tree at the same commit.
 
 ## Baseline commands and results
 

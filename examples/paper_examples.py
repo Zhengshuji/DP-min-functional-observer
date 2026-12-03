@@ -5,7 +5,7 @@ from pathlib import Path
 
 import functional_observer as fo
 
-data = json.loads((Path(__file__).parents[1] / "tests" / "data" / "paper_ii_8dim.json").read_text(encoding="utf-8"))
+data = json.loads((Path(__file__).parents[1] / "tests" / "data" / "fernando_2026b.json").read_text(encoding="utf-8"))
 
 opt = fo.optimize(data["A"], data["C"], data["L0"])
 print("feasible orders:", opt.feasible_orders)
