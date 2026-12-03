@@ -1,6 +1,6 @@
-"""Exact minimum-order functional-observer solver.
+"""精确最小阶功能观测器求解器。
 
-Public API::
+公开接口::
 
     import functional_observer as fo
     fo.decide(A, C, L0, q=4)

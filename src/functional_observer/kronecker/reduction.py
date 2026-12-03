@@ -6,7 +6,7 @@ from ..core import columns, rank
 
 
 def observability_staircase(A: Matrix, C: Matrix):
-    """Return a rational row basis of O=span{C,CA,...} and rank increments."""
+    """返回 O=span{C,CA,...} 的有理行基与秩增量。"""
     rows = zeros(0, A.rows)
     block = C
     increments = []
@@ -23,7 +23,7 @@ def observability_staircase(A: Matrix, C: Matrix):
 
 
 def right_block_lengths(increments):
-    """Right minimal indices of the original row-pair pencil; no I_0 blocks."""
+    """原始行对铅笔的右最小指数；不含 I_0 块。"""
     lengths = []
     padded = (*increments[1:], 0)
     for j, (current, following) in enumerate(zip(increments, padded), start=1):
@@ -33,7 +33,7 @@ def right_block_lengths(increments):
 
 
 # ---------------------------------------------------------------------------
-# Polynomial kernel chains: recover rational Kronecker block coordinates
+# 多项式核链：恢复有理 Kronecker 块坐标
 # ---------------------------------------------------------------------------
 
 
@@ -48,7 +48,7 @@ def coefficient_system(H: Matrix, G: Matrix, degree: int) -> Matrix:
 
 
 def filtered_coefficient_chains(H: Matrix, G: Matrix, max_degree: int):
-    """Extract all minimal-index chains from one truncated polynomial kernel."""
+    """从截断多项式核中提取全部最小指数链。"""
     if max_degree < 0 or H.cols == 0:
         return []
 
@@ -83,5 +83,5 @@ def filtered_coefficient_chains(H: Matrix, G: Matrix, max_degree: int):
 
 
 # ---------------------------------------------------------------------------
-# Exact univariate polynomial and all-frequency rank utilities
+# 精确一元多项式与全频秩工具
 # ---------------------------------------------------------------------------

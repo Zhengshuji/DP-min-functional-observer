@@ -12,7 +12,7 @@ t = sp.symbols("t")
 
 
 def generic_specialization(M: Matrix) -> Matrix:
-    """Integer specialization preserving zero/nonzero status of every minor."""
+    """整点特化：保持每个子式的零/非零状态不变。"""
     if M.rows == 0 or M.cols == 0:
         return M
     polys = [qpoly(entry) for entry in M]
@@ -31,7 +31,7 @@ def polynomial_pivots(M: Matrix):
 
 
 def rank_strata(M: Matrix, squarefree: Poly):
-    """Partition roots of squarefree polynomial by exact matrix rank (gcd splits)."""
+    """用精确矩阵秩划分无平方多项式的根（gcd 分裂）。"""
     squarefree = squarefree.monic()
     if squarefree.degree() <= 0:
         return []
@@ -85,7 +85,7 @@ def rank_at_roots(M: Matrix, squarefree: Poly) -> int:
 
 
 def independent_representatives(labels, independent):
-    """Matroid intersection by shortest augmenting paths (linear/partition)."""
+    """用最短增广路做拟阵交（线性/划分型）。"""
     selected = set()
     ground = range(len(labels))
     while True:
@@ -118,7 +118,7 @@ def independent_representatives(labels, independent):
 
 
 # ---------------------------------------------------------------------------
-# Polynomial determinants, quotient-ring ranks, and Pluecker defects
+# 多项式行列式、商环秩与 Plücker 缺陷
 # ---------------------------------------------------------------------------
 
 
@@ -150,7 +150,7 @@ def interpolated_determinant(M: Matrix) -> Poly:
 def reference_minor(frame: Matrix) -> Poly:
     row_indices = list(polynomial_pivots(frame.T))
     if len(row_indices) != frame.cols:
-        raise ArithmeticError("Could not find a nonzero full-column minor")
+        raise ArithmeticError("找不到非零的满列子式")
     return interpolated_determinant(frame[row_indices, :])
 
 
@@ -176,7 +176,7 @@ def quotient_rank(M: Matrix, modulus: Poly) -> int:
 
 
 def representatives_at_roots(M: Matrix, labels, count: int, squarefree: Poly) -> bool:
-    """Check the partition-matroid representatives at every root, using gcd splits."""
+    """在每个根处用 gcd 分裂检查划分拟阵的独立代表。"""
     pending = [squarefree.monic()] if squarefree.degree() > 0 else []
     while pending:
         factor = pending.pop()
@@ -220,5 +220,5 @@ def full_column_rank_everywhere(finite: Matrix, infinity: Matrix) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Allowed section spaces and splitting-degree dynamic programming
+# 允许截面空间与分裂度动态规划
 # ---------------------------------------------------------------------------

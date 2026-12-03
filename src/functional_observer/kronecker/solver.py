@@ -1,4 +1,4 @@
-"""Kronecker reduction: analysis (DEC/OPT) and witness recovery (FIND) are separate."""
+"""Kronecker 约化：分析（DEC/OPT）与见证恢复（FIND）分离。"""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ t = sp.symbols("t")
 
 @dataclass
 class Analysis:
-    """Everything DEC/OPT need, plus the payload FIND needs for recovery."""
+    """DEC/OPT 所需的全部数据，外加 FIND 恢复见证所需的载荷。"""
 
     model: str
     n: int
@@ -61,22 +61,22 @@ def lift(realization: Matrix, pinned: Matrix, row_pairs: Matrix, q: int) -> Matr
             current = enlarged
 
     if current.rows != q or rank(current) != q:
-        raise ArithmeticError("Could not lift the compressed subspace to the requested row rank")
+        raise ArithmeticError("无法把压缩子空间提升到要求的行秩")
     return current
 
 
 def analyze_full_rank(A: Matrix, C: Matrix, pinned: Matrix,
                       independent_of_output: bool = False) -> Analysis:
-    """Preprocess and DP; does not construct any witness."""
+    """预处理与动态规划；不构造任何见证。"""
     n = A.rows
     output = row_basis(C) if independent_of_output else zeros(0, n)
     fixed = output.col_join(pinned)
     if rank(fixed) != fixed.rows:
         return Analysis(model="", n=n, r0=pinned.rows, p=rank(C), orders=(),
-                        reason="the prescribed rows are not independent together with C")
+                        reason="规定行与 C 合并后不是行独立的")
     observable, increments = observability_staircase(A, C)
     if rank(observable.col_join(pinned)) != observable.rows:
-        # Necessary condition: every feasible L has row(L) inside the observable space.
+        # 必要条件：任何可行的 L 都满足 row(L) 落在可观测空间内。
         return Analysis(model="", n=n, r0=pinned.rows, p=rank(C), orders=(),
                         reason="prescribed rows are not contained in the observable space")
 
@@ -91,12 +91,12 @@ def analyze_full_rank(A: Matrix, C: Matrix, pinned: Matrix,
     recovered_lengths = tuple(sorted(len(chain) - 1 for chain in chains))
     if recovered_lengths != tuple(sorted(lengths)):
         raise ArithmeticError(
-            f"Kernel-chain extraction mismatch: expected {lengths}, got {recovered_lengths}"
+            f"核链提取不一致：期望 {lengths}，实际 {recovered_lengths}"
         )
     transform = columns(environment.rows, [v for chain in chains for v in chain])
     standard = transform.T * environment
     if standard.rows != environment.rows or rank(standard) != environment.rows:
-        raise ArithmeticError("The extracted kernel chains do not form standard coordinates")
+        raise ArithmeticError("提取出的核链不构成标准坐标")
 
     W0 = pinned * realization
     coordinates = zeros(W0.rows, standard.rows)
@@ -123,7 +123,7 @@ def analyze_full_rank(A: Matrix, C: Matrix, pinned: Matrix,
 
 
 def analyze_slots(A: Matrix, C: Matrix, L0: Matrix) -> Analysis:
-    """Row-slot model: dependent fixed rows and zero padding allowed."""
+    """行槽模型：允许规定行线性相关，也允许补零行。"""
     n = A.rows
     pinned_basis = row_basis(L0)
     basis = analyze_full_rank(A, C, pinned_basis, independent_of_output=False)
@@ -147,7 +147,7 @@ def analyze(A: Matrix, C: Matrix, L0: Matrix, model: str) -> Analysis:
 
 
 def recover_witness(analysis: Analysis, order: int) -> Optional[Matrix]:
-    """FIND only: construct the exact rational witness of the requested order."""
+    """仅 FIND：构造指定阶的精确有理见证。"""
     if order not in analysis.orders:
         return None
     if analysis.model == "row-slots":
@@ -160,34 +160,34 @@ def recover_witness(analysis: Analysis, order: int) -> Optional[Matrix]:
 
     target_pairs = analysis.sections.witness(analysis.feasible_by_order[order]) * analysis.standard
     if rank(target_pairs.col_join(analysis.W0)) != target_pairs.rows:
-        raise ArithmeticError("Recovered compressed row space does not contain the prescribed part")
+        raise ArithmeticError("恢复的压缩行空间不包含规定部分")
     lifted = lift(analysis.realization, analysis.fixed, target_pairs,
                   order + analysis.output.rows)
     result = lifted[analysis.output.rows:, :]
     if result[:analysis.pinned.rows, :] != analysis.pinned:
-        raise ArithmeticError("The original prescribed rows were not preserved")
+        raise ArithmeticError("原始规定行没有被保留")
     if rank(analysis.output.col_join(result)) != order + analysis.output.rows:
-        raise ArithmeticError("The lifted observer does not have the required row rank")
+        raise ArithmeticError("提升后的观测器不满足要求的行秩")
 
-    # The compressed pencil is built from N and A N, both stored in realization.
+    # 压缩铅笔由 N 与 A N 构成，两者都存放在 realization 中。
     H = result * analysis.realization[:, :analysis.N.cols]
     G = result * analysis.realization[:, analysis.N.cols:]
     if rank(G.col_join(H)) != rank(H):
-        raise ArithmeticError("Compressed condition (5a) failed")
+        raise ArithmeticError("压缩条件 (5a) 失败")
     target_rank = rank(H)
     independent_rows = list(H.T.rref()[1])
     independent_cols = list(H.rref()[1])
     reference = interpolated_determinant((t * H - G)[independent_rows, independent_cols])
     if reference.is_zero:
-        raise ArithmeticError("Could not construct a nonzero pencil minor")
+        raise ArithmeticError("无法构造非零铅笔子式")
     if reference.degree() > 0 and rank_at_roots(t * H - G, reference.sqf_part()) != target_rank:
-        raise ArithmeticError("Compressed condition (5b) failed at a finite algebraic frequency")
+        raise ArithmeticError("压缩条件 (5b) 在某个有限代数频率处失败")
     return result
 
 
 def solve_full_rank(A: Matrix, C: Matrix, pinned: Matrix, q=None,
                     independent_of_output: bool = False):
-    """Backward-compatible wrapper: analyze + optional witness recovery."""
+    """兼容旧接口：分析 + 可选的见证恢复。"""
     analysis = analyze_full_rank(A, C, pinned, independent_of_output)
     if q is None:
         if not analysis.orders:
@@ -198,8 +198,8 @@ def solve_full_rank(A: Matrix, C: Matrix, pinned: Matrix, q=None,
     return analysis.orders, recover_witness(analysis, q)
 
 
-def solve_paper_ii_slots(A: Matrix, C: Matrix, L0: Matrix, q=None):
-    """Backward-compatible wrapper for the row-slot model."""
+def solve_row_slots(A: Matrix, C: Matrix, L0: Matrix, q=None):
+    """行槽模型的兼容旧接口。"""
     analysis = analyze_slots(A, C, L0)
     if not analysis.orders:
         return (), None

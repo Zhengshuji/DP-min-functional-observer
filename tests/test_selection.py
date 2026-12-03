@@ -21,7 +21,7 @@ def test_rank_at_roots_without_strata_uses_rank():
 
 
 def test_independent_representatives_partition_matroid():
-    # labels[i] is the group of ground element i; at most one per group.
+    # labels[i] 是第 i 个基元素所属组；每组至多选一个。
     labels = [0, 0, 1, 1]
     independent = lambda idx: len({labels[i] for i in idx}) == len(idx)
     picked = independent_representatives(labels, independent)

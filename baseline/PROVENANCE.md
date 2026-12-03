@@ -1,19 +1,22 @@
-# Baseline provenance
+# 迁移基线说明
 
-- Original repository: `Zhengshuji/q1-test-temp`
-- Baseline commit: `a2b058f389d0e93cf2469f8c95294bddf940cda8`
-- Original path: `workspace/kronecker/verification/general_solver/q1_paper2_general.py`
-- Original size: 41,591 bytes / 879 lines
-- Vendored copy: `vendor/q1_paper2_general.py` (byte-identical)
-- Local source checkout used: the `q1-test-temp` working tree at the same commit.
+- 原始仓库：`Zhengshuji/q1-test-temp`
+- 基线提交：`a2b058f389d0e93cf2469f8c95294bddf940cda8`
+- 原始路径：`workspace/kronecker/verification/general_solver/q1_paper2_general.py`
+- 原始大小：41,591 字节 / 879 行
+- 迁入副本：`legacy/legacy_solver.py`（与原始文件逐字节相同）
+- 该副本同时对应 tag `migration-baseline-a2b058f3`
 
-## Baseline commands and results
+## 基线命令与结果
 
-| Command | Result |
+| 命令 | 结果 |
 |---|---|
-| `python q1_paper2_general.py --self-test` | exit 0, PASS (Paper II example, similarity covariance, multicolumn section selection, exact root strata, row-model regressions) |
-| `python q1_paper2_general.py --example` | n=8, right indices [2,2], feasible orders [4..8], q_min=4, witness verified |
-| `python q1_paper2_general.py --example --q 3` | exit 1, `DEC(q=3) = False`, q_min=4 |
-| `python q1_paper2_general.py --example --q 4` | exit 0, witness with (5a) and (5b) True |
+| `python legacy_solver.py --self-test` | exit 0，PASS（Fernando 2026b 算例、相似变换协变、多列选列、精确根分层、行模型回归） |
+| `python legacy_solver.py --example` | n=8，右指数 [2,2]，可行阶 [4..8]，q_min=4，见证通过 |
+| `python legacy_solver.py --example --q 3` | exit 1，`DEC(q=3) = False`，q_min=4 |
+| `python legacy_solver.py --example --q 4` | exit 0，见证满足 (5a)(5b) |
 
-Raw outputs: `self-test.txt`, `example.txt`, `example_q3.txt`, `example_q4.txt`.
+原始输出见 `self-test.txt`、`example.txt`、`example_q3.txt`、`example_q4.txt`。
+
+说明：`legacy_solver.py` 内部的模式名 `paper-ii` 是历史命名，只保留在迁移基线里，
+公开 API 使用 `row-slots`。

@@ -43,7 +43,7 @@ def test_decide_rejects_bool_and_float_q():
             fo.decide(A3, C3, L03, bad)
 
 
-def test_two_level_infrastructure():
+def test_literature_data_loads():
     d = json.loads((pathlib.Path(__file__).parent / "data" / "fernando_2026b.json").read_text(encoding="utf-8"))
     assert fo.optimize(d["A"], d["C"], d["L0"]).q_min == 4
 
@@ -54,4 +54,4 @@ def test_verify_expected_order():
     L = [[0, 0, 1], [0, 1, 1]]
     assert fo.verify(A3, C3, L, q=2).valid
     bad = fo.verify(A3, C3, L, q=3)
-    assert not bad.valid and "expected q" in bad.details.get("error", "")
+    assert not bad.valid and "期望 q" in bad.details.get("error", "")

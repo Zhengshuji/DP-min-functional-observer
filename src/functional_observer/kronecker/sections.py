@@ -173,7 +173,7 @@ class Sections:
         spaces = [list(self.spaces[e][1]) for e in degrees]
         tight = self.fixed_type_tight_columns(degrees, spaces)
         if tight is None:
-            raise ArithmeticError("The DP accepted a splitting type rejected by fixed-type test")
+            raise ArithmeticError("DP 接受了被固定型检验拒绝的分裂型")
         for label, index in tight:
             spaces[label] = [spaces[label][index]]
 
@@ -190,7 +190,7 @@ class Sections:
                         space = trial
                         break
                 else:
-                    raise ArithmeticError("Bounded line restrictions lost every feasible choice")
+                    raise ArithmeticError("有界线限制丢失了全部可行选择")
 
         chosen = [space[0] for space in spaces]
         if chosen:
@@ -202,7 +202,7 @@ class Sections:
                 for e, v in zip(degrees, chosen)
             ))
             if not full_column_rank_everywhere(finite, infinity):
-                raise ArithmeticError("Recovered columns are not independent on P^1")
+                raise ArithmeticError("恢复出的列在 P^1 上不独立")
         return chosen
 
     def source_annihilator(self, degrees, chosen):
@@ -221,5 +221,5 @@ class Sections:
 
 
 # ---------------------------------------------------------------------------
-# Lift compressed row-pair subspaces to original observer rows
+# 把压缩行对子空间提升回原始观测器行
 # ---------------------------------------------------------------------------

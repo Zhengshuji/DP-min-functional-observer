@@ -1,4 +1,4 @@
-"""Slow parity checks against the vendored legacy solver (migration baseline)."""
+"""慢速对照：与迁移基线中的旧求解器比较。"""
 
 import importlib.util
 import json
@@ -9,7 +9,7 @@ import pytest
 import functional_observer as fo
 
 ROOT = Path(__file__).parents[1]
-VENDOR = ROOT / "vendor" / "q1_paper2_general.py"
+VENDOR = ROOT / "legacy" / "legacy_solver.py"
 DATA = Path(__file__).parent / "data"
 
 
@@ -27,6 +27,7 @@ def test_legacy_parity_8dim():
     A = mod.matrix_from_data(d["A"], "A")
     C = mod.matrix_from_data(d["C"], "C", A.cols)
     L0 = mod.matrix_from_data(d["L0"], "L0", A.cols)
+    # 旧求解器内部仍用历史模式名 paper-ii，这里只是调用迁移基线。
     res = mod.solve_instance(A, C, L0, mode="paper-ii")
     opt = fo.optimize(d["A"], d["C"], d["L0"])
     assert res["q_min"] == opt.q_min == 4

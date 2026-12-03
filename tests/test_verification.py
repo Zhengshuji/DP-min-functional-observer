@@ -29,7 +29,7 @@ def test_verify_rejects_wrong_fixed_rows():
 def test_verify_output_independent_constraint():
     res = fo.find(A3, C3, L03, model="output-independent")
     assert res.verification.valid
-    # Dropping to a dependent row must violate the model constraint.
+    # 退化成相关行必须违反模型约束。
     bad = Matrix([[1, 0, 0]])
     report = fo.verify(A3, C3, bad, model="output-independent")
     assert not report.valid
@@ -37,14 +37,14 @@ def test_verify_output_independent_constraint():
 
 
 def test_verify_is_independent_of_solver():
-    """A hand-built L that satisfies (5a)(5b) but was never produced by find()."""
+    """手写的 L：满足 (5a)(5b)，但不是由 find() 产生的。"""
     L = Matrix([[0, 0, 1], [0, 1, 0]])
     report = fo.verify(A3, C3, L, L0=L03)
     assert report.algebraic and report.spectral and report.valid
 
 
 def test_verify_enforces_q_at_most_n():
-    # n = 1, q = 2 is outside the original row-slot range.
+    # n = 1、q = 2 超出原始行槽范围。
     L = Matrix([[1], [0]])
     with pytest.raises(fo.InvalidInputError):
         fo.verify([[0]], [[1]], L, L0=[[1]], q=2)

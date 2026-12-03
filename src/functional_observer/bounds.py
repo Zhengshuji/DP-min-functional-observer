@@ -1,4 +1,4 @@
-"""Order lower bounds for the functional-observer problem."""
+"""功能观测器问题的阶数下界。"""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from .results import BoundResult
 
 
 def spectral_lower_bound(A, C, L0) -> BoundResult:
-    """Spectral lower bound q >= r0 + max(0, a - s0 + 1) when s0 > 0.
+    """谱下界：s0 > 0 时 q >= r0 + max(0, a - s0 + 1)。
 
     a  = rank([L0 N ; L0 A N])
     s0 = rank([L0 N | L0 A N])
@@ -28,10 +28,10 @@ def spectral_lower_bound(A, C, L0) -> BoundResult:
 
     if s0 == 0:
         lower = r0
-        note = "s0 = 0: only the trivial bound q >= r0 is available"
+        note = "s0 = 0：只有平凡下界 q >= r0"
     else:
         lower = r0 + max(0, a - s0 + 1)
-        note = "spectral bound"
+        note = "谱下界"
     return BoundResult(lower_bound=int(lower),
                        details={"r0": r0, "a": int(a), "s0": int(s0),
                                 "k": data["N"].cols, "note": note})

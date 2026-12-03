@@ -10,9 +10,9 @@ L03 = [[0, 0, 1]]
 
 
 def test_dec_and_opt_do_not_recover_witness(monkeypatch):
-    """DEC/OPT must work even when witness recovery is disabled."""
+    """即使禁用见证恢复，DEC/OPT 也必须能完成。"""
     def boom(*args, **kwargs):
-        raise AssertionError("witness recovery must not be called by DEC/OPT")
+        raise AssertionError("DEC/OPT 不应调用见证恢复")
 
     monkeypatch.setattr(solver, "recover_witness", boom)
     assert fo.decide(A3, C3, L03, 2).feasible
@@ -22,7 +22,7 @@ def test_dec_and_opt_do_not_recover_witness(monkeypatch):
 
 
 def test_unobservable_fixed_rows_are_infeasible():
-    # row(L0) is not contained in the observable space: a necessary condition fails.
+    # row(L0) 不在可观测空间内：必要条件失败。
     A, C, L0 = [[0, 0], [0, 0]], [[1, 0]], [[0, 1]]
     assert fo.optimize(A, C, L0).q_min is None
     assert not fo.decide(A, C, L0, 1).feasible

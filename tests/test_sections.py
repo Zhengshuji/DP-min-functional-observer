@@ -24,5 +24,5 @@ def test_profiles_are_consistent_with_dimensions():
     assert dimensions
     assert dimensions[0] == (2, 1)
     for dim, degrees in dimensions.items():
-        assert degrees or dim == model.source_dim, f"empty splitting type for dimension {dim}"
+        assert degrees or dim == model.source_dim, f"维数 {dim} 的分裂型为空"
         assert all(0 <= e <= 2 for e in degrees)

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "functional-observer"
 version = "0.1.0"
-description = "Exact minimum-order functional observer solver (Kronecker reduction, rational arithmetic)"
+description = "精确最小阶功能观测器求解器（Kronecker 约化，有理算术）"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "BSD-3-Clause"}

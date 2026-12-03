@@ -1,17 +1,17 @@
-# Changelog
+# 更新记录
 
-## Unreleased (0.1.0)
+## 未发布（0.1.0）
 
-- Initial software release of the exact minimum-order functional-observer solver.
-- Migrated the exact Kronecker prototype from `q1-test-temp@a2b058f3` unchanged into
-  `vendor/q1_paper2_general.py`; baseline outputs are stored in `baseline/`.
-- New package layout: `core`, `kronecker/{reduction,sections,selection,solver}`,
-  `verification`, `bounds`, `results`, `api`.
-- Public API: `decide`, `optimize`, `find`, `lower_bound`, `verify`.
-- Three order models: `row-slots`, `row-full-rank`, `output-independent`.
-- Independent verifier for (5a) and (5b) over every finite complex `λ` (Smith form), plus
-  prescribed-row and model-rank checks.
-- Test suite: 8-dimensional Paper II baseline (`q_min = 4`), acceptance example (`q_min = 2`),
-  model spectra, tamper rejection, degenerate inputs.
-- Known gaps: row-slot bit complexity is a candidate theory result; observer-matrix
-  reconstruction (Sylvester/pole placement) is deferred to 0.2.0.
+- 首个软件版本：精确最小阶功能观测器求解器。
+- 将 `q1-test-temp@a2b058f3` 的 Kronecker 原型按字节迁入 `legacy/legacy_solver.py`，
+  基线输出保存在 `baseline/`。
+- 新包结构：`core`、`kronecker/{reduction,sections,selection,solver}`、
+  `verification`、`bounds`、`results`、`api`。
+- 公开接口：`decide`、`optimize`、`find`、`lower_bound`、`verify`。
+- 三种行数约定：`row-slots`、`row-full-rank`、`output-independent`。
+- 独立验证器：直接检查原始 (5a) 与全部有限复 `λ` 的 (5b)（Smith 形），
+  并检查规定行保留与模型秩约束。
+- 测试：两个 8 维文献算例、三模型谱与空档、逐阶一致性、篡改拒绝、退化输入、
+  旧求解器慢速对照。
+- 已知缺口：行槽版位复杂度仍是候选理论结果；观测器矩阵恢复（Sylvester/极点配置）
+  留到 0.2.0。

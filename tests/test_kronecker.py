@@ -13,20 +13,20 @@ def load(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
-def test_paper_ii_8dim_spectrum():
+def test_fernando_2026b_spectrum():
     d = load("fernando_2026b.json")
     opt = fo.optimize(d["A"], d["C"], d["L0"])
     assert opt.q_min == 4
     assert opt.feasible_orders == (4, 5, 6, 7, 8)
 
 
-def test_paper_ii_8dim_dec():
+def test_fernando_2026b_dec():
     d = load("fernando_2026b.json")
     assert not fo.decide(d["A"], d["C"], d["L0"], 3).feasible
     assert fo.decide(d["A"], d["C"], d["L0"], 4).feasible
 
 
-def test_paper_ii_8dim_find_is_verified():
+def test_fernando_2026b_find_is_verified():
     d = load("fernando_2026b.json")
     res = fo.find(d["A"], d["C"], d["L0"])
     assert res.q_min == 4 and res.q == 4

@@ -1,9 +1,8 @@
-"""Independent verification of the original rank conditions (5a) and (5b).
+"""独立验证原始秩条件 (5a) 与 (5b)。
 
-This module deliberately does not call the Kronecker solver.  It reconstructs the
-conditions from the original data and the candidate L, so a bug in the DP or in
-the witness recovery cannot certify itself.  Verifying a witness proves
-feasibility only; minimality is a separate theorem about the solver.
+本模块刻意不调用 Kronecker 求解器：它直接从原始数据与候选 L 重建条件，
+因此 DP 或见证恢复中的缺陷无法“自证”。验证见证只证明可行，不证明最小；
+最小性依赖求解器背后的定理。
 """
 
 from __future__ import annotations
@@ -37,7 +36,7 @@ def verify(
     L0=None,
     q: Optional[int] = None,
 ) -> VerificationResult:
-    """Check (5a), (5b) for every finite complex lambda, and model rank constraints."""
+    """检查 (5a)、全部有限复 λ 的 (5b)，以及模型秩约束。"""
     validate_model(model)
     A = as_matrix(A, "A")
     if A.rows != A.cols:
@@ -50,15 +49,15 @@ def verify(
 
     if q is not None:
         if isinstance(q, bool) or not isinstance(q, int):
-            raise InvalidInputError(f"q must be an integer, got {q!r}")
+            raise InvalidInputError(f"q 必须是整数，实际为 {q!r}")
         if q < r0:
-            raise InvalidInputError(f"q={q} is smaller than r0={r0}")
+            raise InvalidInputError(f"q={q} 小于 r0={r0}")
         upper = n - rank(C) if model == "output-independent" else n
         if q > upper:
-            raise InvalidInputError(f"q={q} exceeds the allowed upper bound {upper} for model {model}")
+            raise InvalidInputError(f"q={q} 超过模型 {model} 的允许上界 {upper}")
         if L.rows != q:
             return VerificationResult(False, False, False,
-                                      {"error": f"L has {L.rows} rows, expected q={q}"})
+                                      {"error": f"L 有 {L.rows} 行，期望 q={q}"})
 
     details: Dict[str, Any] = {"n": n, "q": L.rows, "model": model}
     CA, LA = C * A, L * A

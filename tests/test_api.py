@@ -89,7 +89,7 @@ def test_similarity_covariance():
 
 
 def test_verify_rejects_tampered_witness():
-    # Same number of rows as a valid witness, but the second row breaks (5b).
+    # 行数与合法见证相同，但第二行破坏 (5b)。
     bad = Matrix([[0, 0, 1], [1, 0, 0]])
     report = fo.verify(A3, C3, bad, L0=L03)
     assert not report.valid

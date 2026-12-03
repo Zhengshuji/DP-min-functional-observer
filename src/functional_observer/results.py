@@ -1,4 +1,4 @@
-"""Unified result types for the public API."""
+"""公开 API 的统一结果类型。"""
 
 from __future__ import annotations
 
