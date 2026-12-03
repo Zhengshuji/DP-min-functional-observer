@@ -12,4 +12,4 @@ references:
   - type: software
     title: "Minimal-Order Functional Observers (theory, proofs and Lean)"
     repository-code: "https://github.com/Zhengshuji/Minimal-Order-Functional-Observers"
-    notes: "Pinned theory commit: 985be03 (branch restructure/atomic-results)"
+    notes: "Pinned theory commit: 6775dd8 (branch restructure/atomic-results)"
