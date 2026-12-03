@@ -1,9 +1,13 @@
 """文献算例：Fernando 2026b 的 8 维系统（q_min = 4）。"""
 
-import json
-from pathlib import Path
+from _bootstrap import ensure_package
 
-import functional_observer as fo
+ensure_package()
+
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import functional_observer as fo  # noqa: E402
 
 data = json.loads(
     (Path(__file__).parents[1] / "tests" / "data" / "fernando_2026b.json").read_text(encoding="utf-8")

@@ -36,6 +36,16 @@ pip install -e .
 
 需要 Python ≥ 3.10、SymPy ≥ 1.12。
 
+如果只是跑示例，**不安装也可以**（示例会把仓库的 `src/` 临时加入路径）：
+
+```bash
+python examples/quickstart.py
+python examples/fernando_examples.py
+```
+
+要在自己的脚本里 `import functional_observer`，仍需 `pip install -e .`，或设置
+`PYTHONPATH=src`。
+
 ## 快速开始
 
 ```python

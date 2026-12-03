@@ -1,6 +1,10 @@
 """快速开始：在最小阶处构造功能观测器。"""
 
-import functional_observer as fo
+from _bootstrap import ensure_package
+
+ensure_package()
+
+import functional_observer as fo  # noqa: E402
 
 A = [[0, 1, 0], [0, 0, 1], [0, 0, -1]]
 C = [[1, 0, 0]]
