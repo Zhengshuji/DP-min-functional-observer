@@ -4,7 +4,7 @@
 
 - 首个软件版本：精确最小阶功能观测器求解器。
 - 将 `q1-test-temp@a2b058f3` 的 Kronecker 原型按字节迁入 `legacy/legacy_solver.py`，
-  基线输出保存在 `baseline/`。
+  迁移记录与基线结果说明见 `legacy/`。
 - 新包结构：`core`、`kronecker/{reduction,sections,selection,solver}`、
   `verification`、`bounds`、`results`、`api`。
 - 公开接口：`decide`、`optimize`、`find`、`lower_bound`、`verify`。

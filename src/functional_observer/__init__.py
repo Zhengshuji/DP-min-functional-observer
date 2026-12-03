@@ -10,7 +10,7 @@
     fo.verify(A, C, L)
 """
 
-from .errors import InvalidInputError, UnsupportedInputError
+from .errors import InvalidInputError
 from .api import (
     decide,
     find,
@@ -33,7 +33,6 @@ __all__ = [
     "DecisionResult",
     "InvalidInputError",
     "OptimizationResult",
-    "UnsupportedInputError",
     "VerificationResult",
     "WitnessResult",
     "__version__",

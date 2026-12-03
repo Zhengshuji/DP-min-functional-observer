@@ -8,7 +8,7 @@ from sympy import Matrix, zeros
 
 from .bounds import spectral_lower_bound as _spectral_bound
 from .core import MODELS, as_matrix, rank, validate_input, validate_model
-from .errors import InvalidInputError, UnsupportedInputError
+from .errors import InvalidInputError
 from .kronecker import solver
 from .results import (
     BoundResult,
